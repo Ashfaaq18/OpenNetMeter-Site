@@ -7,13 +7,13 @@ import {
   CircleDot,
   Coffee,
   Cpu,
-  Download,
   FileDown,
   Github,
   Monitor,
   Moon,
   Pin,
   ShieldCheck,
+  Store,
   TrendingUp,
 } from "lucide-react";
 import { links } from "@/app/lib/links";
@@ -101,15 +101,15 @@ function Hero() {
             which apps are consuming data, and how your speeds change over time.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8 sm:mb-10">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-4">
             <a
-              href={links.releases}
+              href={links.store}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg bg-teal-500 hover:bg-teal-600 text-white transition-all transform hover:scale-[1.02]"
             >
-              <Download className="w-5 h-5" />
-              Download for Windows
+              <Store className="w-5 h-5" />
+              Get it from Microsoft Store
             </a>
             <a
               href={links.github}
@@ -121,6 +121,19 @@ function Hero() {
               View on GitHub
             </a>
           </div>
+
+          <p className="text-sm text-slate-400 mb-8 sm:mb-10">
+            Prefer an installer? Download the{" "}
+            <a
+              href={links.releases}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-300 hover:text-teal-200 underline-offset-4 hover:underline"
+            >
+              .msi from GitHub releases
+            </a>
+            .
+          </p>
 
           <div className="flex flex-wrap gap-4 sm:gap-6 text-xs sm:text-sm text-slate-300">
             <div className="flex items-center gap-2">
@@ -283,14 +296,30 @@ function CTA() {
           transparent, open-source tool made for Windows users.
         </p>
         <a
-          href={links.releases}
+          href={links.store}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-semibold text-lg bg-peach-500 hover:bg-peach-600 text-white transition-all transform hover:scale-[1.02]"
         >
-          <Download className="w-5 h-5" />
-          Download OpenNetMeter
+          <Store className="w-5 h-5" />
+          Get it from Microsoft Store
         </a>
+        <p className="mt-4 text-sm text-slate-400">
+          Or install with{" "}
+          <code className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-200">
+            winget install --id 9NT6DDJJ8D4W --source msstore
+          </code>
+          , or download the{" "}
+          <a
+            href={links.releases}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-teal-300 hover:text-teal-200 underline-offset-4 hover:underline"
+          >
+            .msi from GitHub releases
+          </a>
+          .
+        </p>
         <p className="mt-6 text-sm text-slate-400">
           OpenNetMeter is free and built by one person. If it helps you, you can{" "}
           <a
