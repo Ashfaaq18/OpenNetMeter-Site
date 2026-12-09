@@ -19,7 +19,7 @@ export default function NavBar() {
             Product Tour
           </Link>
           <a
-            href={links.releases}
+            href={links.store}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-3 py-2 rounded-lg font-medium text-sm bg-teal-500 hover:bg-teal-600 text-white transition-colors sm:px-4"
