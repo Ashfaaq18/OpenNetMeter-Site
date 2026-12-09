@@ -83,7 +83,7 @@ const featureCards = [
 function Hero() {
   return (
     <section className="min-h-[calc(100vh-80px)] flex items-center justify-center pt-24 px-4 sm:px-6 bg-linear-to-br from-slate-900 via-slate-800 to-teal-950">
-      <div className="max-w-6xl w-full mx-auto grid lg:grid-cols-[1.1fr_0.9fr] items-center gap-8 lg:gap-12">
+      <div className="max-w-7xl w-full mx-auto grid lg:grid-cols-[0.8fr_1.2fr] items-center gap-8 lg:gap-10">
         <div className="text-left">
           <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-5 sm:mb-6 bg-teal-950 text-teal-300 border border-teal-800">
             <Monitor className="w-4 h-4" />
@@ -101,7 +101,7 @@ function Hero() {
             which apps are consuming data, and how your speeds change over time.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-4">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 mb-4">
             <a
               href={links.store}
               target="_blank"
