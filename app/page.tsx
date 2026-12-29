@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ElementType } from "react";
 import {
   ArrowRight,
+  BellRing,
   Calendar,
   Check,
   CircleDot,
@@ -9,8 +10,10 @@ import {
   Cpu,
   FileDown,
   Github,
+  Languages,
   Monitor,
   Moon,
+  PanelBottom,
   Pin,
   ShieldCheck,
   Store,
@@ -37,7 +40,7 @@ const valuePoints = [
     icon: Pin,
     title: "Keep the essentials in view",
     description:
-      "Pin a floating widget over your desktop and retain the real-time readout without interrupting your workflow.",
+      "Live speeds sit inside your Windows taskbar, or in a small floating widget, so the readout stays visible without interrupting your work.",
   },
 ];
 
@@ -47,6 +50,18 @@ const featureCards = [
     title: "Per-process monitoring",
     description:
       "See exactly which apps are consuming bandwidth in real time — even through full-tunnel VPNs.",
+  },
+  {
+    icon: BellRing,
+    title: "Usage limit",
+    description:
+      "Set a daily or monthly data limit for a network and get a notification when you reach it, with an optional early warning.",
+  },
+  {
+    icon: PanelBottom,
+    title: "Taskbar widget",
+    description:
+      "Keep live download and upload speeds inside the Windows taskbar, next to the notification area, or float them anywhere.",
   },
   {
     icon: CircleDot,
@@ -67,6 +82,12 @@ const featureCards = [
       "Look back across sessions and compare data usage over time with date filters and reporting views.",
   },
   {
+    icon: Languages,
+    title: "Four languages",
+    description:
+      "Use OpenNetMeter in English, Simplified Chinese, Spanish or German. It follows your Windows display language.",
+  },
+  {
     icon: Moon,
     title: "Comfortable dark mode",
     description:
@@ -82,7 +103,7 @@ const featureCards = [
 
 function Hero() {
   return (
-    <section className="min-h-[calc(100vh-80px)] flex items-center justify-center pt-24 px-4 sm:px-6 bg-linear-to-br from-slate-900 via-slate-800 to-teal-950">
+    <section className="min-h-[calc(100vh-80px)] flex items-center justify-center pt-24 pb-10 px-4 sm:px-6 bg-linear-to-br from-slate-900 via-slate-800 to-teal-950">
       <div className="max-w-7xl w-full mx-auto grid lg:grid-cols-[0.8fr_1.2fr] items-center gap-8 lg:gap-10">
         <div className="text-left">
           <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-5 sm:mb-6 bg-teal-950 text-teal-300 border border-teal-800">
@@ -147,6 +168,10 @@ function Hero() {
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-teal-400" />
               Open source
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-peach-400" />
+              4 languages
             </div>
           </div>
         </div>
@@ -264,7 +289,7 @@ function Showcase() {
             {[
               "Spot which apps are consuming the most data at any given moment.",
               "Look back at your history to understand long-term usage patterns.",
-              "Keep a floating mini-widget visible while you work without leaving the app.",
+              "Keep live speeds in view while you work, in the taskbar or in a floating mini widget.",
               "Record any stretch of time and export it as CSV, JSON or an HTML report.",
             ].map((point) => (
               <li key={point} className="flex items-start gap-3 text-slate-300">
@@ -275,6 +300,77 @@ function Showcase() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function LimitShowcase() {
+  return (
+    <section className="px-6 py-20 bg-slate-950 border-t border-slate-800">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] items-center gap-10">
+        <div>
+          <p className="text-sm uppercase tracking-[0.2em] text-teal-400 font-semibold mb-3">
+            Data limits
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+            Know before you reach your data cap.
+          </h2>
+
+          <ul className="space-y-4">
+            {[
+              "Set a daily or monthly limit for a network, with the day your plan renews.",
+              "Get a Windows notification at the limit, and an optional early warning before it.",
+              "Count a gigabyte the way your provider does: 1,000 MB or 1,024 MB.",
+              "Nothing is blocked. OpenNetMeter tells you and leaves the decision to you.",
+            ].map((point) => (
+              <li key={point} className="flex items-start gap-3 text-slate-300">
+                <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-500 text-slate-900">
+                  <Check className="w-4 h-4" />
+                </span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8">
+            <Image
+              src="/screenshots/features/limit-toast-reached-dark.png"
+              alt="Windows notification from OpenNetMeter: Data limit reached, 60.04 GB of 60 GB used this month"
+              width={364}
+              height={179}
+              className="block h-auto w-[364px] max-w-full rounded-md border border-slate-700"
+            />
+            <p className="mt-3 text-sm text-slate-400">
+              The notification when you reach the limit, as Windows 10 shows it.
+            </p>
+          </div>
+
+          <div className="mt-6">
+            <div className="inline-block overflow-hidden rounded-xl border border-slate-700">
+              <Image
+                src="/screenshots/features/taskbar-widget-dark.png"
+                alt="OpenNetMeter mini widget in the Windows taskbar, showing download and upload speed and totals"
+                width={402}
+                height={96}
+                className="block h-auto w-[268px] max-w-full"
+              />
+            </div>
+            <p className="mt-3 text-sm text-slate-400">
+              Live speeds and totals, right in your taskbar.
+            </p>
+          </div>
+        </div>
+
+        <div className="overflow-hidden rounded-3xl border border-slate-700 bg-slate-800">
+          <Image
+            src="/screenshots/features/usage-limit-light.png"
+            alt="OpenNetMeter usage limit settings with the early warning showing"
+            width={1000}
+            height={950}
+            className="w-full h-auto block"
+          />
         </div>
       </div>
     </section>
@@ -346,6 +442,7 @@ export default function Home() {
       <ValueSection />
       <FeatureGrid />
       <Showcase />
+      <LimitShowcase />
       <CTA />
       <Footer />
     </main>

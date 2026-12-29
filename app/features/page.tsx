@@ -4,34 +4,40 @@ import Image from "next/image";
 import { useState } from "react";
 import NavBar from "@/app/components/NavBar";
 import Footer from "@/app/components/Footer";
+import screenshots from "./screenshots.json";
 
 // ============================================
 // TYPES
 // ============================================
 type PinDef = { n: number; x: number; y: number };
 type LegendDef = { n: number; title: string; body: string };
+type NoteDef = { title: string; body: string };
+type ShotDef = {
+  title: string;
+  width: number;
+  height: number;
+  light?: string;
+  dark?: string;
+  pins: PinDef[];
+};
 
 // ============================================
-// PIN + LEGEND DATA
-// Coordinates are % positions within each screenshot,
-// tuned against the actual image so a pin sits on the
-// control it describes.
+// SCREENSHOTS
+// The images in public/screenshots/features, their sizes
+// and where each numbered pin sits (% of the image) come
+// from screenshots.json. The app repository generates all
+// of it: tools\OpenNetMeter.Screenshots\capture-screenshots.ps1
+// -PublishSite there (see the README.md beside it). Don't
+// edit by hand.
 // ============================================
-const summaryPins: PinDef[] = [
-  { n: 1, x: 6.6, y: 4.6 },
-  { n: 2, x: 80.6, y: 2.9 },
-  { n: 3, x: 2.2, y: 97.2 },
-  { n: 4, x: 3.7, y: 13.1 },
-  { n: 5, x: 3.7, y: 31.4 },
-  { n: 6, x: 3.7, y: 54.6 },
-  { n: 7, x: 10, y: 63.7 },
-  { n: 8, x: 28.1, y: 13.4 },
-  { n: 9, x: 66.1, y: 13.4 },
-  { n: 10, x: 61.7, y: 19.2 },
-  { n: 11, x: 27.7, y: 23.3 },
-  { n: 12, x: 40, y: 76.6 },
-];
+const SHOT_DIR = "/screenshots/features";
+const shots: Record<string, ShotDef> = screenshots;
 
+// ============================================
+// LEGEND DATA
+// The text for each pin; the numbers match the pins of the
+// same screenshot in screenshots.json.
+// ============================================
 const summaryLegend: LegendDef[] = [
   { n: 1, title: "Tab bar", body: "Switch between live stats, history, and settings instantly — no reload." },
   { n: 2, title: "About", body: "Opens version info and a direct link to file an issue." },
@@ -45,14 +51,7 @@ const summaryLegend: LegendDef[] = [
   { n: 10, title: "Sortable columns", body: "Click a header to rank apps by current or total usage." },
   { n: 11, title: "Search online", body: "One click to look up what an unfamiliar process is." },
   { n: 12, title: "Speed chart", body: "A rolling real-time graph of your download and upload speed." },
-];
-
-const recordingPins: PinDef[] = [
-  { n: 1, x: 57.5, y: 20 },
-  { n: 2, x: 42, y: 24.7 },
-  { n: 3, x: 28, y: 30.3 },
-  { n: 4, x: 59.6, y: 83.7 },
-  { n: 5, x: 85, y: 13.4 },
+  { n: 13, title: "Find a process", body: "Type part of a name to narrow the list. Ctrl+F jumps to the box and Esc clears it. The History tab has one too." },
 ];
 
 const recordingLegend: LegendDef[] = [
@@ -61,16 +60,6 @@ const recordingLegend: LegendDef[] = [
   { n: 3, title: "Per-app breakdown", body: "What each app used during the recording, largest first." },
   { n: 4, title: "Export", body: "Save the recording as CSV, JSON or a self-contained HTML report." },
   { n: 5, title: "Last result", body: "Reopen the last recording any time until you start a new one or close the app." },
-];
-
-const historyPins: PinDef[] = [
-  { n: 1, x: 35.8, y: 14.9 },
-  { n: 2, x: 43.3, y: 14.8 },
-  { n: 3, x: 74.5, y: 14.9 },
-  { n: 4, x: 83.2, y: 14.9 },
-  { n: 5, x: 44, y: 20.6 },
-  { n: 6, x: 9.1, y: 28.4 },
-  { n: 7, x: 8.0, y: 89.9 },
 ];
 
 const historyLegend: LegendDef[] = [
@@ -83,14 +72,6 @@ const historyLegend: LegendDef[] = [
   { n: 7, title: "Totals", body: "Combined download and upload totals for the selected period." },
 ];
 
-const reportPins: PinDef[] = [
-  { n: 1, x: 15.8, y: 13.3 },
-  { n: 2, x: 59.5, y: 14.5 },
-  { n: 3, x: 10.8, y: 28.1 },
-  { n: 4, x: 14.5, y: 42.6 },
-  { n: 5, x: 88.5, y: 38.7 },
-];
-
 const reportLegend: LegendDef[] = [
   { n: 1, title: "Report summary", body: "The profile and date range the report covers." },
   { n: 2, title: "Totals", body: "Download and upload for the whole period." },
@@ -99,43 +80,54 @@ const reportLegend: LegendDef[] = [
   { n: 5, title: "Share bars", body: "How much of the total each app accounts for." },
 ];
 
-const settingsPins: PinDef[] = [
-  { n: 1, x: 40, y: 18.4 },
-  { n: 2, x: 40, y: 26.1 },
-  { n: 3, x: 40, y: 33.9 },
-  { n: 4, x: 89.2, y: 18.4 },
-  { n: 5, x: 71.2, y: 27.3 },
-  { n: 6, x: 72.7, y: 36.9 },
-  { n: 7, x: 22, y: 60.3 },
-  { n: 8, x: 23.6, y: 69.9 },
-  { n: 9, x: 16.8, y: 79.3 },
-  { n: 10, x: 81, y: 59.5 },
-  { n: 11, x: 81, y: 67.4 },
-  { n: 12, x: 81, y: 76 },
-  { n: 13, x: 76.8, y: 89.7 },
-];
-
 const settingsLegend: LegendDef[] = [
   { n: 1, title: "Startup launch", body: "Have OpenNetMeter running the moment you sign in." },
   { n: 2, title: "Minimize on start", body: "Launch quietly in the background — no window pops up." },
   { n: 3, title: "Dark mode", body: "Switch the whole interface between light and dark instantly." },
-  { n: 4, title: "Mini widget toggle", body: "Turn the floating speed overlay on or off." },
-  { n: 5, title: "Widget transparency", body: "Fine-tune how see-through the mini widget is." },
-  { n: 6, title: "Widget total", body: "Count the widget's total for this session, or since a date you choose." },
-  { n: 7, title: "Network adapter", body: "Automatic follows the adapter Windows routes internet traffic through, so full-tunnel VPNs are counted per app. Or pin one adapter." },
-  { n: 8, title: "Network scope", body: "Choose whether to track your private network, public traffic, or both." },
-  { n: 9, title: "Speed format", body: "Pick the magnitude and unit speeds are shown in." },
-  { n: 10, title: "History retention", body: "Keep daily usage for 60 days, 180 days, a year, or forever." },
-  { n: 11, title: "Export usage data", body: "Save all stored history as CSV, JSON or an HTML report." },
-  { n: 12, title: "Delete usage history", body: "Wipes saved usage history, with a confirmation step first." },
-  { n: 13, title: "About & updates", body: "App version, GitHub and privacy policy links, and a one-click update check." },
+  { n: 4, title: "Language", body: "English, Simplified Chinese, Spanish or German. OpenNetMeter starts in your Windows display language, and exported HTML reports follow it." },
+  { n: 5, title: "Mini widget toggle", body: "Turn the live speed readout on or off." },
+  { n: 6, title: "Widget position", body: "Put the widget inside the Windows taskbar, or keep it as a small window you can drag anywhere." },
+  { n: 7, title: "Widget transparency", body: "Fine-tune how see-through the floating widget is." },
+  { n: 8, title: "Hide in full screen", body: "Hides the floating widget while a full-screen app or video is showing." },
+  { n: 9, title: "Widget total", body: "Count the widget's total for this session, or since a date you choose." },
+  { n: 10, title: "Network adapter", body: "Automatic follows the adapter Windows routes internet traffic through, so full-tunnel VPNs are counted per app. Or pin one adapter." },
+  { n: 11, title: "Network scope", body: "Count everything, or choose Public to count only internet traffic and leave out your local network." },
+  { n: 12, title: "Speed format", body: "Pick the magnitude and unit speeds are shown in." },
+  { n: 13, title: "History retention", body: "Keep daily usage for 60 days, 180 days, a year, or forever." },
+  { n: 14, title: "Export usage data", body: "Save all stored history as CSV, JSON or an HTML report." },
+  { n: 15, title: "Delete usage history", body: "Wipes saved usage history, with a confirmation step first." },
+  { n: 16, title: "Usage limit", body: "Get a notification when a network reaches a daily or monthly limit. The next section shows it switched on." },
+  { n: 17, title: "About & updates", body: "App version, GitHub and privacy policy links, and a one-click update check." },
 ];
 
-const widgetPins: PinDef[] = [
-  { n: 1, x: 6.2, y: 18 },
-  { n: 2, x: 50.2, y: 18 },
-  { n: 3, x: 18, y: 75 },
-  { n: 4, x: 93.8, y: 70 },
+const usageLimitLegend: LegendDef[] = [
+  { n: 1, title: "Notify me at a usage limit", body: "Counts downloads and uploads on one network and tells you when the limit is reached. Traffic is never blocked." },
+  { n: 2, title: "Network", body: "The network the limit applies to. Each Wi-Fi network is counted separately." },
+  { n: 3, title: "Limit", body: "How much data the period allows." },
+  { n: 4, title: "Count 1 GB as 1,000 MB", body: "Some providers count a gigabyte as 1,000 MB, not 1,024. Turn this on if yours does, so the limit matches your bill." },
+  { n: 5, title: "Period", body: "Start the count over every day or every month." },
+  { n: 6, title: "Reset day", body: "For a monthly limit, the day of the month your data plan renews." },
+  { n: 7, title: "Early warning", body: "An optional extra notification at a percentage of the limit, so you hear about it before you get there." },
+  { n: 8, title: "Progress", body: "How much of the limit is used so far, and when the count starts over." },
+  { n: 9, title: "Status bar", body: "Once the early warning or the limit is reached, the status bar shows it. The mini widget shows the warning too." },
+];
+
+const taskbarWidgetLegend: LegendDef[] = [
+  { n: 1, title: "Download speed", body: "Current download speed, next to the notification area on any screen edge." },
+  { n: 2, title: "Upload speed", body: "Current upload speed, right below it." },
+  { n: 3, title: "Totals", body: "The widget total beside each speed. Turn off Show totals in Settings for speeds only; the tooltip always has them." },
+];
+
+const taskbarWidgetNotes: NoteDef[] = [
+  { title: "Click and hover", body: "Click the widget to open the main window. Hover for speeds and totals." },
+  { title: "Right-click menu", body: "Open the app, hide the widget, switch the total, or choose Make floating." },
+  { title: "Where it sits", body: "On Windows 11 you can drag it along the taskbar. On Windows 10 its place is fixed, and it floats when the taskbar has no room for it." },
+];
+
+const usageAlertNotes: NoteDef[] = [
+  { title: "Early warning", body: "At the percentage you chose, a Windows notification shows how much is used and when the count starts over. It closes by itself after a few seconds." },
+  { title: "Limit reached", body: "This notification stays on screen until you dismiss it, so you can't miss it." },
+  { title: "In the app", body: "The status bar and the mini widget show it too: amber for the early warning, red once the limit is reached." },
 ];
 
 const widgetLegend: LegendDef[] = [
@@ -143,21 +135,17 @@ const widgetLegend: LegendDef[] = [
   { n: 2, title: "Upload readout", body: "Current upload speed, right beside your download rate." },
   { n: 3, title: "Totals", body: "The total under each speed counts this session, or usage since a date you pick." },
   { n: 4, title: "Pin button", body: "Locks the widget on top of every other window." },
-  { n: 5, title: "Draggable chrome", body: "Move it anywhere — position is remembered." },
-  { n: 6, title: "Right-click menu", body: "Reopen the full app, hide the widget, or switch the total between this session and a date." },
 ];
 
-const trayPins: PinDef[] = [
-  { n: 1, x: 7, y: 93 },
-  { n: 2, x: 8, y: 12 },
-  { n: 3, x: 8, y: 30 },
-  { n: 4, x: 8, y: 56 },
+const widgetNotes: NoteDef[] = [
+  { title: "Drag it anywhere", body: "Move it wherever you like. Its position is remembered." },
+  { title: "Right-click menu", body: "Reopen the full app, hide the widget, move it to the taskbar, or switch the total between this session and a date." },
 ];
 
 const trayLegend: LegendDef[] = [
   { n: 1, title: "Tray icon", body: "OpenNetMeter keeps running in the background, one click away." },
   { n: 2, title: "Reset window positions", body: "Snap every window back on-screen if one ever drifts off-view." },
-  { n: 3, title: "Show Mini Widget", body: "Bring the floating speed widget back from the tray." },
+  { n: 3, title: "Show Mini Widget", body: "Bring the mini widget back after hiding it." },
   { n: 4, title: "Open / Exit", body: "Reopen the main window, or fully quit the app." },
 ];
 
@@ -193,6 +181,39 @@ function LegendList({ items }: { items: LegendDef[] }) {
   );
 }
 
+function NoteList({ items }: { items: NoteDef[] }) {
+  return (
+    <ul className="flex flex-col gap-4">
+      {items.map((item) => (
+        <li key={item.title} className="flex items-start gap-3">
+          <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-400" />
+          <div>
+            <p className="text-sm font-semibold text-white">{item.title}</p>
+            <p className="text-sm leading-relaxed text-slate-400">{item.body}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// A small image at its own size (scale 2 for one captured at twice the on-screen size), with a label above it.
+function Figure({ shot, label, alt, scale = 1 }: { shot: ShotDef; label: string; alt: string; scale?: number }) {
+  return (
+    <figure>
+      <figcaption className="mb-2 text-xs font-semibold uppercase tracking-widest text-slate-400">{label}</figcaption>
+      <Image
+        src={`${SHOT_DIR}/${shot.light ?? shot.dark}`}
+        alt={alt}
+        width={shot.width}
+        height={shot.height}
+        className="block h-auto max-w-full rounded-md border border-slate-700"
+        style={{ width: shot.width / scale }}
+      />
+    </figure>
+  );
+}
+
 function ThemeSwitch({ dark, onChange }: { dark: boolean; onChange: (v: boolean) => void }) {
   return (
     <div className="mb-4 inline-flex rounded-full border border-slate-700 bg-slate-800 p-1 text-xs font-semibold">
@@ -218,29 +239,24 @@ function ThemeSwitch({ dark, onChange }: { dark: boolean; onChange: (v: boolean)
   );
 }
 
+// Shows a screenshot with its pins. Passing showAlt (even false) adds the dark image
+// on top, for a section that has a light/dark switch.
 function Shot({
-  src,
+  shot,
   alt,
-  width,
-  height,
-  altSrc,
   altAlt,
   showAlt,
-  pins,
   minWidth,
   maxWidth,
 }: {
-  src: string;
+  shot: ShotDef;
   alt: string;
-  width: number;
-  height: number;
-  altSrc?: string;
   altAlt?: string;
   showAlt?: boolean;
-  pins: PinDef[];
   minWidth?: number;
   maxWidth?: number;
 }) {
+  const altSrc = showAlt !== undefined && shot.light && shot.dark ? `${SHOT_DIR}/${shot.dark}` : undefined;
   return (
     <div className="overflow-x-auto rounded-xl bg-slate-800 p-3">
       <div
@@ -248,10 +264,10 @@ function Shot({
         style={{ minWidth, maxWidth, width: "100%" }}
       >
         <Image
-          src={src}
+          src={`${SHOT_DIR}/${shot.light ?? shot.dark}`}
           alt={alt}
-          width={width}
-          height={height}
+          width={shot.width}
+          height={shot.height}
           className="block h-auto w-full"
           loading="eager"
         />
@@ -266,7 +282,7 @@ function Shot({
             }`}
           />
         )}
-        {pins.map((p) => (
+        {shot.pins.map((p) => (
           <Pin key={p.n} n={p.n} x={p.x} y={p.y} />
         ))}
       </div>
@@ -298,7 +314,9 @@ const jumpNavItems = [
   { href: "#history", label: "History" },
   { href: "#report", label: "Report" },
   { href: "#settings", label: "Settings" },
-  { href: "#widget", label: "Mini Widget" },
+  { href: "#usage-limit", label: "Usage Limit" },
+  { href: "#taskbar-widget", label: "Taskbar Widget" },
+  { href: "#widget", label: "Floating Widget" },
   { href: "#tray", label: "Tray" },
 ];
 
@@ -344,6 +362,8 @@ function TourHero() {
 export default function FeaturesPage() {
   const [summaryDark, setSummaryDark] = useState(false);
   const [reportDark, setReportDark] = useState(false);
+  const [limitDark, setLimitDark] = useState(false);
+  const [taskbarDark, setTaskbarDark] = useState(true);
   const [widgetDark, setWidgetDark] = useState(false);
 
   return (
@@ -363,14 +383,10 @@ export default function FeaturesPage() {
             <div>
               <ThemeSwitch dark={summaryDark} onChange={setSummaryDark} />
               <Shot
-                src="/screenshots/features/summary-light.png"
+                shot={shots.summary}
                 alt="OpenNetMeter main window, Summary tab, light mode"
-                altSrc="/screenshots/features/summary-dark.png"
                 altAlt="OpenNetMeter main window, Summary tab, dark mode"
                 showAlt={summaryDark}
-                width={1000}
-                height={725}
-                pins={summaryPins}
               />
             </div>
             <LegendList items={summaryLegend} />
@@ -387,11 +403,8 @@ export default function FeaturesPage() {
           />
           <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
             <Shot
-              src="/screenshots/features/recording-light.png"
+              shot={shots.recording}
               alt="OpenNetMeter traffic recording results, light mode"
-              width={1000}
-              height={725}
-              pins={recordingPins}
             />
             <LegendList items={recordingLegend} />
           </div>
@@ -407,11 +420,8 @@ export default function FeaturesPage() {
           />
           <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
             <Shot
-              src="/screenshots/features/history-light.png"
+              shot={shots.history}
               alt="OpenNetMeter History tab, light mode"
-              width={1000}
-              height={725}
-              pins={historyPins}
             />
             <LegendList items={historyLegend} />
           </div>
@@ -429,14 +439,10 @@ export default function FeaturesPage() {
             <div>
               <ThemeSwitch dark={reportDark} onChange={setReportDark} />
               <Shot
-                src="/screenshots/features/html-report-light.png"
+                shot={shots["html-report"]}
                 alt="OpenNetMeter HTML usage report, light mode"
-                altSrc="/screenshots/features/html-report-dark.png"
                 altAlt="OpenNetMeter HTML usage report, dark mode"
                 showAlt={reportDark}
-                width={2000}
-                height={1720}
-                pins={reportPins}
               />
             </div>
             <LegendList items={reportLegend} />
@@ -449,18 +455,100 @@ export default function FeaturesPage() {
           <SectionHeading
             eyebrow="05 / Preferences"
             title="Settings Tab"
-            intro="Tune how OpenNetMeter runs, what it watches, and how it looks."
+            intro="Tune how OpenNetMeter runs, what it watches, how it looks, and which language it speaks."
           />
           <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
             <Shot
-              src="/screenshots/features/settings-light.png"
+              shot={shots.settings}
               alt="OpenNetMeter Settings tab, light mode"
-              width={1000}
-              height={950}
               minWidth={560}
-              pins={settingsPins}
             />
             <LegendList items={settingsLegend} />
+          </div>
+        </div>
+      </section>
+
+      <section id="usage-limit" className="scroll-mt-32 border-t border-slate-800 bg-slate-900 px-6 py-16">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading
+            eyebrow="06 / Stay under your cap"
+            title="Usage Limit"
+            intro="Set a daily or monthly data limit for a network and get a Windows notification when you reach it, with an optional early warning. You find it at the bottom of the Settings tab. OpenNetMeter only tells you: traffic is never blocked."
+          />
+          <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
+            <div className="min-w-0">
+              <ThemeSwitch dark={limitDark} onChange={setLimitDark} />
+              <Shot
+                shot={shots["usage-limit"]}
+                alt="OpenNetMeter usage limit settings with the early warning showing, light mode"
+                altAlt="OpenNetMeter usage limit settings with the early warning showing, dark mode"
+                showAlt={limitDark}
+                minWidth={560}
+              />
+            </div>
+            <LegendList items={usageLimitLegend} />
+          </div>
+
+          <h3 className="mb-2 mt-14 text-xl font-bold text-white">What you see when it triggers</h3>
+          <p className="mb-6 max-w-3xl text-sm leading-relaxed text-slate-400">
+            Real notifications from OpenNetMeter 0.17.0 with a 60 GB monthly limit, as Windows 10 draws them. Windows 11
+            shows the same text in its own style.
+          </p>
+          <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
+            <div className="min-w-0 rounded-xl bg-slate-800 p-5">
+              <div className="grid items-start gap-6 sm:grid-cols-2">
+                <Figure
+                  shot={shots["limit-toast-warning"]}
+                  label="Early warning"
+                  alt="Windows notification from OpenNetMeter: Data usage at 80%, 48.43 GB of 60 GB used this month"
+                />
+                <Figure
+                  shot={shots["limit-toast-reached"]}
+                  label="Limit reached"
+                  alt="Windows notification from OpenNetMeter: Data limit reached, 60.04 GB of 60 GB used this month"
+                />
+                <Figure
+                  shot={shots["widget-limit-warning"]}
+                  label="Mini widget, early warning"
+                  alt="OpenNetMeter mini widget with an amber border"
+                  scale={2}
+                />
+                <Figure
+                  shot={shots["widget-limit-reached"]}
+                  label="Mini widget, limit reached"
+                  alt="OpenNetMeter mini widget with a red border"
+                  scale={2}
+                />
+              </div>
+            </div>
+            <NoteList items={usageAlertNotes} />
+          </div>
+        </div>
+      </section>
+
+      <section id="taskbar-widget" className="scroll-mt-32 border-t border-slate-800 bg-slate-900 px-6 py-16">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading
+            eyebrow="07 / In the taskbar"
+            title="Taskbar Widget"
+            intro="The mini widget can sit inside the Windows taskbar, so live speeds are always in view without covering anything. New installs start this way; switch to the floating widget any time."
+          />
+          <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
+            <div className="min-w-0">
+              <ThemeSwitch dark={taskbarDark} onChange={setTaskbarDark} />
+              <Shot
+                shot={shots["taskbar-widget"]}
+                alt="OpenNetMeter mini widget in the taskbar, light mode"
+                altAlt="OpenNetMeter mini widget in the taskbar, dark mode"
+                showAlt={taskbarDark}
+                minWidth={300}
+                maxWidth={402}
+              />
+              <div className="mt-6">
+                <NoteList items={taskbarWidgetNotes} />
+              </div>
+            </div>
+            <LegendList items={taskbarWidgetLegend} />
           </div>
         </div>
       </section>
@@ -468,34 +556,23 @@ export default function FeaturesPage() {
       <section id="widget" className="scroll-mt-32 border-t border-slate-800 bg-slate-900 px-6 py-16">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
-            eyebrow="06 / Always on top"
-            title="Mini Widget"
-            intro="A pocket-sized readout that floats over everything else on your desktop, in either theme."
+            eyebrow="08 / Always on top"
+            title="Floating Widget"
+            intro="Prefer a window? The mini widget can also float over everything else on your desktop, in either theme, and it hides while a full-screen app is showing."
           />
           <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
             <div>
               <ThemeSwitch dark={widgetDark} onChange={setWidgetDark} />
               <Shot
-                src="/screenshots/features/widget-light.png"
+                shot={shots.widget}
                 alt="OpenNetMeter mini widget, light mode"
-                altSrc="/screenshots/features/widget-dark.png"
                 altAlt="OpenNetMeter mini widget, dark mode"
                 showAlt={widgetDark}
-                width={325}
-                height={55}
                 minWidth={300}
                 maxWidth={480}
-                pins={widgetPins.slice(0, 4)}
               />
-              <div className="mt-4 flex flex-col gap-3">
-                {widgetLegend.slice(4).map((item) => (
-                  <p key={item.n} className="flex items-start gap-3 text-sm text-slate-400">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-peach-500 text-xs font-bold text-slate-900">
-                      {item.n}
-                    </span>
-                    <span>{item.body}</span>
-                  </p>
-                ))}
+              <div className="mt-6">
+                <NoteList items={widgetNotes} />
               </div>
             </div>
             <LegendList items={widgetLegend} />
@@ -506,18 +583,15 @@ export default function FeaturesPage() {
       <section id="tray" className="scroll-mt-32 border-t border-slate-800 bg-slate-900 px-6 py-16">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
-            eyebrow="07 / Background"
+            eyebrow="09 / Background"
             title="System Tray"
             intro="Runs quietly in the background until you need it — right-click the tray icon for quick actions."
           />
           <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
             <Shot
-              src="/screenshots/features/tray-menu-light.png"
+              shot={shots["tray-menu"]}
               alt="OpenNetMeter tray icon and right-click menu, light mode"
-              width={305}
-              height={216}
               maxWidth={460}
-              pins={trayPins}
             />
             <LegendList items={trayLegend} />
           </div>

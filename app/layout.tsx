@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   title: 'OpenNetMeter - Network Monitor for Windows',
   description: 'A simple program to monitor your network/data usage. Made for the average Windows user. Free and open source.',
-  keywords: ['network monitor', 'data usage', 'windows', 'bandwidth', 'open source'],
+  keywords: ['network monitor', 'data usage', 'data usage limit', 'taskbar speed monitor', 'windows', 'bandwidth', 'open source'],
   authors: [{ name: 'Ashfaaq' }],
   openGraph: {
     title: 'OpenNetMeter - Network Monitor for Windows',
