@@ -1,0 +1,177 @@
+{
+  "summary": {
+    "title": "Summary tab with a recording running",
+    "width": 1600,
+    "height": 1160,
+    "light": "summary-light.png",
+    "dark": "summary-dark.png",
+    "pins": [
+      { "n": 1, "x": 5.1, "y": 5.3 },
+      { "n": 2, "x": 78.9, "y": 2.9 },
+      { "n": 3, "x": 24.6, "y": 97.2 },
+      { "n": 4, "x": 17.6, "y": 13.2 },
+      { "n": 5, "x": 15.4, "y": 31.5 },
+      { "n": 6, "x": 16.4, "y": 54.6 },
+      { "n": 7, "x": 18.4, "y": 61 },
+      { "n": 8, "x": 43.6, "y": 13.4 },
+      { "n": 9, "x": 97, "y": 10.9 },
+      { "n": 10, "x": 61.6, "y": 16.9 },
+      { "n": 11, "x": 25.4, "y": 24.7 },
+      { "n": 12, "x": 40.4, "y": 77.1 },
+      { "n": 13, "x": 50.6, "y": 20 }
+    ]
+  },
+  "recording": {
+    "title": "Results of a stopped recording",
+    "width": 1600,
+    "height": 1160,
+    "light": "recording-light.png",
+    "dark": "recording-dark.png",
+    "pins": [
+      { "n": 1, "x": 17.4, "y": 20.1 },
+      { "n": 2, "x": 17.4, "y": 24.7 },
+      { "n": 3, "x": 18.9, "y": 30.5 },
+      { "n": 4, "x": 57.1, "y": 83.5 },
+      { "n": 5, "x": 85.1, "y": 17.1 }
+    ]
+  },
+  "history": {
+    "title": "History tab, the last 30 days by download",
+    "width": 1600,
+    "height": 1160,
+    "light": "history-light.png",
+    "dark": "history-dark.png",
+    "pins": [
+      { "n": 1, "x": 6.9, "y": 14.9 },
+      { "n": 2, "x": 36.8, "y": 14.9 },
+      { "n": 3, "x": 73.8, "y": 11.6 },
+      { "n": 4, "x": 91.2, "y": 11.6 },
+      { "n": 5, "x": 6.9, "y": 20.4 },
+      { "n": 6, "x": 47.8, "y": 29.3 },
+      { "n": 7, "x": 10.6, "y": 89.9 }
+    ]
+  },
+  "html-report": {
+    "title": "HTML report exported from History",
+    "width": 2000,
+    "height": 1720,
+    "light": "html-report-light.png",
+    "dark": "html-report-dark.png",
+    "pins": [
+      { "n": 1, "x": 18.4, "y": 14.5 },
+      { "n": 2, "x": 60.2, "y": 14.5 },
+      { "n": 3, "x": 11.3, "y": 28.1 },
+      { "n": 4, "x": 10.5, "y": 42.6 },
+      { "n": 5, "x": 88.5, "y": 38.7 }
+    ]
+  },
+  "settings": {
+    "title": "Settings tab, the whole page, with a floating mini widget",
+    "width": 1600,
+    "height": 1912,
+    "light": "settings-light.png",
+    "dark": "settings-dark.png",
+    "pins": [
+      { "n": 1, "x": 1.9, "y": 13.7 },
+      { "n": 2, "x": 1.9, "y": 19.8 },
+      { "n": 3, "x": 1.9, "y": 25.8 },
+      { "n": 4, "x": 1.9, "y": 31.9 },
+      { "n": 5, "x": 51, "y": 13.7 },
+      { "n": 6, "x": 51, "y": 19.8 },
+      { "n": 7, "x": 51, "y": 28 },
+      { "n": 8, "x": 51, "y": 35 },
+      { "n": 9, "x": 51, "y": 41.1 },
+      { "n": 10, "x": 1.9, "y": 55.5 },
+      { "n": 11, "x": 1.9, "y": 63 },
+      { "n": 12, "x": 1.9, "y": 70.4 },
+      { "n": 13, "x": 51, "y": 55.5 },
+      { "n": 14, "x": 51, "y": 61.6 },
+      { "n": 15, "x": 51, "y": 67.7 },
+      { "n": 16, "x": 1.9, "y": 84.8 },
+      { "n": 17, "x": 75.8, "y": 93.1 }
+    ]
+  },
+  "usage-limit": {
+    "title": "Usage limit settings, with the early warning showing",
+    "width": 1600,
+    "height": 1520,
+    "light": "usage-limit-light.png",
+    "dark": "usage-limit-dark.png",
+    "pins": [
+      { "n": 1, "x": 1.9, "y": 47 },
+      { "n": 2, "x": 1.9, "y": 54.6 },
+      { "n": 3, "x": 1.9, "y": 63.9 },
+      { "n": 4, "x": 1.9, "y": 71.6 },
+      { "n": 5, "x": 50.5, "y": 54.6 },
+      { "n": 6, "x": 50.5, "y": 62.2 },
+      { "n": 7, "x": 50.5, "y": 69.9 },
+      { "n": 8, "x": 1.9, "y": 80.9 },
+      { "n": 9, "x": 34, "y": 95.5 }
+    ]
+  },
+  "widget": {
+    "title": "Mini widget, floating",
+    "width": 516,
+    "height": 84,
+    "light": "widget-light.png",
+    "dark": "widget-dark.png",
+    "pins": [
+      { "n": 1, "x": 5.8, "y": 23.8 },
+      { "n": 2, "x": 50, "y": 23.8 },
+      { "n": 3, "x": 16.9, "y": 75.7 },
+      { "n": 4, "x": 94.6, "y": 69 }
+    ]
+  },
+  "widget-limit-warning": {
+    "title": "Mini widget with the usage limit\u0027s early warning (amber border)",
+    "width": 516,
+    "height": 84,
+    "dark": "widget-limit-warning-dark.png",
+    "pins": []
+  },
+  "widget-limit-reached": {
+    "title": "Mini widget once the usage limit is reached (red border)",
+    "width": 516,
+    "height": 84,
+    "dark": "widget-limit-reached-dark.png",
+    "pins": []
+  },
+  "limit-toast-warning": {
+    "title": "Usage limit notification: the early warning",
+    "width": 364,
+    "height": 131,
+    "dark": "limit-toast-warning-dark.png",
+    "pins": []
+  },
+  "limit-toast-reached": {
+    "title": "Usage limit notification: the limit is reached",
+    "width": 364,
+    "height": 179,
+    "dark": "limit-toast-reached-dark.png",
+    "pins": []
+  },
+  "taskbar-widget": {
+    "title": "Mini widget in the taskbar",
+    "width": 402,
+    "height": 96,
+    "dark": "taskbar-widget-dark.png",
+    "light": "taskbar-widget-light.png",
+    "pins": [
+      { "n": 1, "x": 7.5, "y": 27.1 },
+      { "n": 2, "x": 7.5, "y": 62.5 },
+      { "n": 3, "x": 90.5, "y": 26 }
+    ]
+  },
+  "tray-menu": {
+    "title": "Tray icon and its right-click menu",
+    "width": 305,
+    "height": 216,
+    "light": "tray-menu-light.png",
+    "pins": [
+      { "n": 1, "x": 7, "y": 93 },
+      { "n": 2, "x": 8, "y": 12 },
+      { "n": 3, "x": 8, "y": 30 },
+      { "n": 4, "x": 8, "y": 56 }
+    ]
+  }
+}
