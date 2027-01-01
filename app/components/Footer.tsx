@@ -20,6 +20,7 @@ export default function Footer() {
           >
             Ashfaaq
           </a>
+          <p className="mt-1 text-xs">Copyright © 2021-2027 Ashfaaq Riphque</p>
         </div>
         <div className="flex items-center gap-4 md:flex-1 md:justify-end">
           <a
